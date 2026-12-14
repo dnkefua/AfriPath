@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { OpportunityDetailView } from "./components/OpportunityDetailView";
+import { ApplicantToolkit } from "./components/ApplicantToolkit";
 import { APP_URL } from "./config";
 import { AFRIPATH_LOGO_SRC, APP_VERSION, PRIVACY_POLICY_URL, SUPPORT_URL } from "./constants";
 import { useAfripathApp } from "./state/useAfripathApp";
@@ -243,8 +244,10 @@ export default function App() {
           )}
         </AnimatePresence>
 
+        {!selectedOpportunity && <ApplicantToolkit />}
+
         {!selectedOpportunity && (
-          <section className="mt-8 mb-4 rounded-2xl border border-[#d7e2dd] bg-white/75 px-4 py-3 text-xs text-[#45464d] shadow-sm">
+          <section className="mt-4 mb-4 rounded-2xl border border-[#d7e2dd] bg-white/75 px-4 py-3 text-xs text-[#45464d] shadow-sm">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <p>
                 AfriPath is an independent opportunity discovery and readiness tool by NDN ANALYTICS INC.
